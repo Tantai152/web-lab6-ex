@@ -2,7 +2,7 @@
 
 - [x] **Task 1 (3.1): Author Root `AGENTS.md` & Scoped `client/AGENTS.md`**
   Tạo `AGENTS.md` chuẩn AAIF ở root (setup, commands, code style, boundary rules, PR checklist) và `client/AGENTS.md` minh họa monorepo scoping override cho package frontend.
-- [ ] **Task 2 (3.2): Create `SKILLS_MATRIX_2026.md` & Interactive Data Module**
+- [x] **Task 2 (3.2): Create `SKILLS_MATRIX_2026.md` & Interactive Data Module**
   Tạo `SKILLS_MATRIX_2026.md` ở root tổng hợp dữ liệu Stanford Aug 2026 (-19%), Stack Overflow 2026 (69.3%), và 6 kỹ năng trọng tâm 2026.
 - [ ] **Task 3 (3.1): Scaffold `client/` React 19 + Vite 5 + TS Strict + ESLint**
   Khởi tạo `client/package.json` (khóa `"@vitejs/plugin-react": "^4.3.0"`), `tsconfig.json` (`strict: true`), `vite.config.ts`, `eslint.config.js`, `index.html`, `src/main.tsx` (`createRoot`), `src/data/skills2026.ts`. Cài đặt dependencies trong `client/`.
