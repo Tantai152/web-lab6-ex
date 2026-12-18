@@ -2,7 +2,7 @@
 
 - [x] **Task 1 (1.2): Scaffold `server/` Express 5 + Mongoose 8 + Multer >= 2.3.0**
   Tạo `server/package.json` (`express@^5`, `mongoose@^8`, `multer@^2.3.0`, `zod`, TypeScript strict), `server/tsconfig.json`, `server/src/config/db.ts` (không có `useNewUrlParser`/`useUnifiedTopology`), `server/src/models/Post.ts` (`authorUid`, `mediaUrl`, `caption`, `timestamps: true`, compound index `{ authorUid: 1, createdAt: -1 }`).
-- [ ] **Task 2 (1.2): Implement Magic-Byte Validator & Hardened Multer Avatar Middleware**
+- [x] **Task 2 (1.2): Implement Magic-Byte Validator & Hardened Multer Avatar Middleware**
   Tạo `server/src/utils/magicBytes.ts` kiểm tra header nhị phân thực tế (JPEG/PNG/WEBP/GIF) và `server/src/middlewares/avatarUpload.ts` dùng `multer.memoryStorage()` với `limits.fileSize <= 5MB`.
 - [ ] **Task 3 (1.1 & 1.2): Implement Express 5 Presigned Signing API & Metadata Routes**
   Tạo `server/src/routes/media.routes.ts` (POST `/api/media/presign` validate bằng Zod, bind `ContentType`, `expiresIn: 300`, HMAC-SHA256 mock/real R2-S3 signing; POST `/api/media/avatar` dùng magic bytes middleware) và `server/src/routes/post.routes.ts` (GET/POST `/api/posts` async/await thuần không try/catch thừa) + error middleware trong `server/src/app.ts`.
