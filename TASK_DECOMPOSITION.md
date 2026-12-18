@@ -4,7 +4,7 @@
   Tạo `mcp-server/package.json` (`@modelcontextprotocol/server`, `zod`, TypeScript strict), `tsconfig.json`, `src/utils/logger.ts` (chỉ ghi ra `stderr`), và `src/tools/inspectFile.ts` (chặn path traversal, trả `{ isError: true, content: [{ type: 'text', text }] }` khi lỗi).
 - [x] **Task 2 (2.1): Register Custom MCP Tools via `server.registerTool`**
   Tạo `mcp-server/src/tools/auditA11y.ts` và `mcp-server/src/server.ts` đăng ký các tool (`inspectComponent`, `auditAccessibility`, `proposePatch`) bằng `server.registerTool(name, { description, inputSchema, outputSchema }, handler)`.
-- [ ] **Task 3 (2.1): Implement `stdio` & Hardened Streamable HTTP Transports**
+- [x] **Task 3 (2.1): Implement `stdio` & Hardened Streamable HTTP Transports**
   Tạo `mcp-server/src/stdio.ts` (chỉ ghi JSON-RPC ra `stdout`) và `mcp-server/src/http.ts` (bind `127.0.0.1`, validate `Origin` allowlist trả HTTP `403` khi sai).
 - [ ] **Task 4 (2.2): Configure `mcp.config.json` for Playwright & DevTools MCP**
   Tạo `mcp.config.json` ở root cấu hình kết nối `@playwright/mcp` (`browser_snapshot`), `chrome-devtools-mcp` (LCP/INP/network/console), và custom `lab6-qa-server`.
