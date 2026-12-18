@@ -10,5 +10,5 @@
   Tạo `client/package.json` (khóa `"@vitejs/plugin-react": "^4.3.0"`), `tsconfig.json` (`strict: true`), `vite.config.ts`, `index.html`, `src/main.tsx` (`createRoot`), `src/types/media.ts`, `src/utils/magicBytes.ts` (client pre-check). Chạy `npm install` trong `client/`.
 - [x] **Task 5 (1.1): Build 3-Step Direct-Upload Pipeline Hook & Components**
   Tạo `client/src/hooks/useDirectUpload.ts` (thực thi luồng Request Presigned URL -> Direct PUT -> Save Metadata, kèm mock/fallback tự động khi `fetch()` gặp `ERR_CONNECTION_REFUSED`, có log từng bước + đếm ngược `expiresIn: 300s`). Tạo `DirectUploader.tsx` và `MediaGallery.tsx` (preview ảnh dùng `src={url || undefined}`).
-- [ ] **Task 6: Assemble `App.tsx`, Styling, Typecheck & Build**
+- [x] **Task 6: Assemble `App.tsx`, Styling, Typecheck & Build**
   Hoàn thiện UI trực quan hiển thị pipeline 3 bước (kèm thanh tiến trình, trạng thái check magic bytes, TTL 300s) + gallery metadata. Chạy `npm run typecheck` cho cả `server/` & `client/` và `npm run build` cho `client/`.
