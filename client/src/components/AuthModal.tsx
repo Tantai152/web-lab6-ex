@@ -1,7 +1,6 @@
 'use client';
 
 import { useState, useId, useEffect, useRef } from 'react';
-import { z } from 'zod';
 import { useAuth } from '../hooks/useAuth';
 import { loginSchema, registerSchema } from '../schemas/auth.schema';
 

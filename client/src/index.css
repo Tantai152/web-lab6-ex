@@ -1,0 +1,375 @@
+:root {
+  --bg: #ffffff;
+  --fg: #111827;
+  --muted: #6b7280;
+  --card: #f3f4f6;
+  --border: #e5e7eb;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --error: #dc2626;
+  --radius: 8px;
+}
+
+[data-theme='dark'] {
+  --bg: #0f172a;
+  --fg: #f8fafc;
+  --muted: #94a3b8;
+  --card: #1e293b;
+  --border: #334155;
+  --accent: #3b82f6;
+  --accent-hover: #60a5fa;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    sans-serif;
+  line-height: 1.5;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.app__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--card);
+}
+
+.app__brand {
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: -0.01em;
+}
+
+.app__header__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.app__user-badge {
+  font-size: 0.875rem;
+  color: var(--muted);
+  margin-right: 0.5rem;
+}
+
+.app__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 0.875rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--fg);
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.app__btn:hover {
+  background: var(--card);
+}
+
+.app__btn--outline {
+  border-color: var(--border);
+}
+
+.app__btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.app__dedupe {
+  font-size: 0.875rem;
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  color: var(--muted);
+  background: var(--card);
+  padding: 0.25rem 0.5rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+
+.app__main {
+  flex: 1;
+  padding: 1.5rem;
+  overflow-y: auto;
+}
+
+.app__error {
+  color: var(--error);
+  margin-bottom: 1rem;
+  font-size: 0.875rem;
+}
+
+/* PostComposer */
+.post-composer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-width: 640px;
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+
+.post-composer h3 {
+  font-size: 1rem;
+  color: var(--fg);
+}
+
+.post-composer__error {
+  color: var(--error);
+  font-size: 0.875rem;
+}
+
+.post-composer__textarea {
+  width: 100%;
+  min-height: 80px;
+  padding: 0.625rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--fg);
+  font-family: inherit;
+  font-size: 0.9375rem;
+  resize: vertical;
+}
+
+.post-composer__textarea::placeholder {
+  color: var(--muted);
+}
+
+.post-composer input[type='file'] {
+  font-size: 0.875rem;
+  color: var(--fg);
+}
+
+.post-composer__preview {
+  width: 100%;
+  max-height: 240px;
+  object-fit: cover;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.post-composer button[type='submit'] {
+  align-self: flex-start;
+  padding: 0.5rem 1rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  border: none;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.post-composer button[type='submit']:hover {
+  background: var(--accent-hover);
+}
+
+.post-composer button[type='submit']:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* FeedList & PostCard */
+.feed-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 640px;
+}
+
+.post-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+
+.post-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.post-card__author {
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+
+.post-card__time {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.post-card__image {
+  width: 100%;
+  max-height: 240px;
+  object-fit: cover;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.post-card__content {
+  font-size: 0.9375rem;
+  color: var(--fg);
+  white-space: pre-wrap;
+}
+
+.post-card__actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.post-card__btn {
+  flex: 1;
+  padding: 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--fg);
+  cursor: pointer;
+}
+
+.post-card__btn:hover {
+  background: var(--card);
+}
+
+.post-card__btn--option {
+  font-size: 0.75rem;
+  padding: 0.5rem 0.625rem;
+}
+
+/* AuthModal */
+.auth-modal {
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  max-width: 360px;
+  width: min(90vw, 360px);
+}
+
+.auth-modal::backdrop {
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.auth-modal__content {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.auth-modal__content h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--fg);
+}
+
+.auth-modal__error {
+  color: var(--error);
+  font-size: 0.875rem;
+}
+
+.auth-modal__content label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--fg);
+  margin-bottom: 0.25rem;
+  display: block;
+}
+
+.auth-modal__content input {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--fg);
+  font-size: 0.9375rem;
+}
+
+.auth-modal__content button[type='submit'] {
+  padding: 0.5rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  border: none;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.auth-modal__content button[type='submit']:hover {
+  background: var(--accent-hover);
+}
+
+.auth-modal__content button[type='submit']:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.auth-modal__content button[type='button'] {
+  font-size: 0.875rem;
+  background: none;
+  border: none;
+  color: var(--accent);
+  cursor: pointer;
+  padding: 0.25rem;
+  text-align: left;
+}
+
+.auth-modal__content button[type='button']:hover {
+  text-decoration: underline;
+}
+
+.auth-modal__close {
+  font-size: 0.875rem;
+  padding: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--fg);
+  cursor: pointer;
+}
+
+.auth-modal__close:hover {
+  background: var(--card);
+}
