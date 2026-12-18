@@ -90,30 +90,42 @@ export function AuthModal({ isOpen, onClose }: AuthModalProps) {
       <form className="auth-modal__content" onSubmit={
         mode === 'login' ? handleLoginSubmit : handleRegisterSubmit
       }>
-        <h2>{mode === 'login' ? 'Sign In' : 'Create Account'}</h2>
+        <span className="auth-modal__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 12h16" /><path d="m12 4 8 8-8 8" /></svg>
+        </span>
+        <h2>{mode === 'login' ? 'Welcome back' : 'Create your account'}</h2>
+        <p className="auth-modal__subtitle">
+          {mode === 'login' ? 'Sign in to post and follow the live feed.' : 'Join to post and follow the live feed.'}
+        </p>
 
         {formError && <p className="auth-modal__error">{formError}</p>}
         {authError && <p className="auth-modal__error">{authError}</p>}
 
-        <label htmlFor={emailId}>Email</label>
-        <input id={emailId} name="email" type="email" required autoComplete="email" />
+        <div className="auth-modal__field">
+          <label htmlFor={emailId}>Email</label>
+          <input id={emailId} name="email" type="email" required autoComplete="email" placeholder="you@example.com" />
+        </div>
 
-        <label htmlFor={passwordId}>Password</label>
-        <input id={passwordId} name="password" type="password" required autoComplete="new-password" />
+        <div className="auth-modal__field">
+          <label htmlFor={passwordId}>Password</label>
+          <input id={passwordId} name="password" type="password" required autoComplete="new-password" placeholder="Your password" />
+        </div>
 
         {mode === 'register' && (
-          <>
+          <div className="auth-modal__field">
             <label htmlFor={confirmPasswordId}>Confirm Password</label>
-            <input id={confirmPasswordId} name="confirmPassword" type="password" required autoComplete="new-password" />
-          </>
+            <input id={confirmPasswordId} name="confirmPassword" type="password" required autoComplete="new-password" placeholder="Repeat your password" />
+          </div>
         )}
 
         <button type="submit" disabled={submitting || loading}>
           {mode === 'login' ? 'Sign In' : 'Create Account'}
         </button>
 
-        <button type="button" onClick={() => setMode(mode === 'login' ? 'register' : 'login')}>
-          {mode === 'login' ? "Don't have an account?" : 'Already have an account?'}
+        <div className="auth-modal__divider" aria-hidden="true">or</div>
+
+        <button type="button" className="auth-modal__switch" onClick={() => setMode(mode === 'login' ? 'register' : 'login')}>
+          {mode === 'login' ? "Don't have an account? Sign up" : 'Already have an account? Sign in'}
         </button>
 
         <button type="button" className="auth-modal__close" onClick={onClose}>

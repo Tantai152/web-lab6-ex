@@ -19,6 +19,7 @@ export function PostComposer({ onPostCreated }: PostComposerProps) {
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | undefined>(undefined);
   const previewUrlRef = useRef<string | undefined>(undefined);
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -49,10 +50,21 @@ export function PostComposer({ onPostCreated }: PostComposerProps) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  const handleRemoveImage = useCallback(() => {
+    if (previewUrlRef.current) {
+      URL.revokeObjectURL(previewUrlRef.current);
+      previewUrlRef.current = undefined;
+    }
+    setPreviewUrl(undefined);
+    setImageFile(null);
+    if (fileInputRef.current) fileInputRef.current.value = '';
+  }, []);
+
   const resetForm = useCallback(() => {
     setContent('');
     setImageFile(null);
     setError(null);
+    if (fileInputRef.current) fileInputRef.current.value = '';
     if (previewUrlRef.current) {
       URL.revokeObjectURL(previewUrlRef.current);
       previewUrlRef.current = undefined;
@@ -117,11 +129,17 @@ export function PostComposer({ onPostCreated }: PostComposerProps) {
 
   return (
     <form className="post-composer" onSubmit={handleSubmit}>
-      <h3>Create Post</h3>
+      <div className="post-composer__header">
+        <span className="post-composer__avatar" aria-hidden="true">Y</span>
+        <span className="post-composer__header-text">
+          <h3>Create Post</h3>
+          <span>Share it with the feed</span>
+        </span>
+      </div>
 
       {error && <p className="post-composer__error">{error}</p>}
 
-      <label htmlFor="post-composer__textarea">
+      <label className="post-composer__label" htmlFor="post-composer__textarea">
         Content
       </label>
       <textarea
@@ -134,27 +152,51 @@ export function PostComposer({ onPostCreated }: PostComposerProps) {
         maxLength={500}
       />
 
-      <label htmlFor="post-composer__image">
-        Image (optional)
-      </label>
-      <input
-        id="post-composer__image"
-        type="file"
-        accept="image/*"
-        onChange={handleImageChange}
-      />
+      <div className="post-composer__image-row">
+        <input
+          ref={fileInputRef}
+          id="post-composer__image"
+          type="file"
+          accept="image/*"
+          onChange={handleImageChange}
+        />
+        <label className="post-composer__file-label" htmlFor="post-composer__image">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" /><circle cx="9" cy="9" r="2" /><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /></svg>
+          Add image
+        </label>
+        {imageFile && <span className="post-composer__file-name">{imageFile.name}</span>}
+      </div>
 
       {previewUrl && (
-        <img
-          className="post-composer__preview"
-          src={previewUrl || undefined}
-          alt="Preview"
-        />
+        <span className="post-composer__preview-wrap">
+          <img
+            className="post-composer__preview"
+            src={previewUrl || undefined}
+            alt="Preview"
+          />
+          <button
+            type="button"
+            className="post-composer__preview-remove"
+            onClick={handleRemoveImage}
+            aria-label="Remove image"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
+          </button>
+        </span>
       )}
 
-      <button type="submit" disabled={submitting || !content.trim()}>
-        {submitting ? 'Posting...' : 'Post'}
-      </button>
+      <div className="post-composer__footer">
+        <span
+          className={content.length >= 450 ? 'post-composer__counter post-composer__counter--warn' : 'post-composer__counter'}
+          aria-live="polite"
+        >
+          {content.length} / 500
+        </span>
+        <button type="submit" disabled={submitting || !content.trim()}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z" /><path d="M22 2 11 13" /></svg>
+          {submitting ? 'Posting...' : 'Post'}
+        </button>
+      </div>
     </form>
   );
 }
