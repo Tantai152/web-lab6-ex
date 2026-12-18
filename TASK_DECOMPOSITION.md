@@ -4,7 +4,7 @@
   Khởi tạo `client/package.json` (khóa `@vitejs/plugin-react: "^4.3.0"`), `tsconfig.json` (`strict: true`), `vite.config.ts`, `index.html`, `src/main.tsx` dùng `createRoot`, `src/config/firebase.ts` đọc `VITE_*`, và `src/schemas/auth.schema.ts` + `post.schema.ts`.
 - [x] **Task 2 (0.1): Implement `useAuth` Hook & Accessible `<dialog>` AuthModal**
   Tạo `useAuth.ts` đăng ký `onAuthStateChanged` đúng 1 lần (`[]` deps, có `unsubscribe` cleanup, hỗ trợ mock auth khi chưa cấu hình `VITE_FIREBASE_*`). Tạo `AuthModal.tsx` dùng native `<dialog>`, `useId()`, `<label htmlFor>`, native `<form onSubmit>`, validate bằng Zod.
-- [ ] **Task 3 (0.2): Implement Native `FormData` PostComposer**
+- [x] **Task 3 (0.2): Implement Native `FormData` PostComposer**
   Tạo `PostComposer.tsx` dùng browser native `FormData` (không import `'form-data'`, không tự set multipart boundary header), validate với Zod, fallback thêm post local khi `fetch()` tới backend lỗi `ERR_CONNECTION_REFUSED`.
 - [ ] **Task 4 (0.2): Implement `useDeltaFeed` Hook with Pusher Deduplication & Cleanup**
   Tạo `src/data/mockPosts.ts` và `src/hooks/useDeltaFeed.ts`: merge delta event theo `_id` (không refetch full `/posts`), cleanup `channel.unbind_all()` và `pusher.disconnect()`. Thêm nút simulate incoming Pusher event để test offline.
