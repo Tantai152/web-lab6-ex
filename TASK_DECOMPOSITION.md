@@ -6,7 +6,7 @@
   Tạo `mcp-server/src/tools/auditA11y.ts` và `mcp-server/src/server.ts` đăng ký các tool (`inspectComponent`, `auditAccessibility`, `proposePatch`) bằng `server.registerTool(name, { description, inputSchema, outputSchema }, handler)`.
 - [x] **Task 3 (2.1): Implement `stdio` & Hardened Streamable HTTP Transports**
   Tạo `mcp-server/src/stdio.ts` (chỉ ghi JSON-RPC ra `stdout`) và `mcp-server/src/http.ts` (bind `127.0.0.1`, validate `Origin` allowlist trả HTTP `403` khi sai).
-- [ ] **Task 4 (2.2): Configure `mcp.config.json` for Playwright & DevTools MCP**
+- [x] **Task 4 (2.2): Configure `mcp.config.json` for Playwright & DevTools MCP**
   Tạo `mcp.config.json` ở root cấu hình kết nối `@playwright/mcp` (`browser_snapshot`), `chrome-devtools-mcp` (LCP/INP/network/console), và custom `lab6-qa-server`.
 - [ ] **Task 5 (2.2): Implement Bounded `ToolLoopAgent` in `agent-qa/`**
   Tạo `agent-qa/package.json` (`@google/genai`, `zod`, TypeScript strict), `tsconfig.json`, `src/agent.ts` (`stopWhen: isStepCount(20)`, `toolApproval: { applyPatch: 'user-approval' }`), và `src/cli.ts` hỗ trợ chế độ chạy live (khi có `GEMINI_API_KEY`) lẫn offline mock simulation (khi không có key).

@@ -1,0 +1,21 @@
+{
+  "mcpServers": {
+    "playwright": {
+      "command": "npx",
+      "args": ["-y", "@playwright/mcp@latest", "--headless"],
+      "env": {}
+    },
+    "chrome-devtools": {
+      "command": "npx",
+      "args": ["-y", "chrome-devtools-mcp@latest"],
+      "env": {}
+    },
+    "lab6-qa-server": {
+      "command": "node",
+      "args": ["mcp-server/dist/stdio.js"],
+      "env": {
+        "QA_WORKSPACE_ROOT": "."
+      }
+    }
+  }
+}
