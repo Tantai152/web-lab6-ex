@@ -6,7 +6,7 @@
   Tạo `useAuth.ts` đăng ký `onAuthStateChanged` đúng 1 lần (`[]` deps, có `unsubscribe` cleanup, hỗ trợ mock auth khi chưa cấu hình `VITE_FIREBASE_*`). Tạo `AuthModal.tsx` dùng native `<dialog>`, `useId()`, `<label htmlFor>`, native `<form onSubmit>`, validate bằng Zod.
 - [x] **Task 3 (0.2): Implement Native `FormData` PostComposer**
   Tạo `PostComposer.tsx` dùng browser native `FormData` (không import `'form-data'`, không tự set multipart boundary header), validate với Zod, fallback thêm post local khi `fetch()` tới backend lỗi `ERR_CONNECTION_REFUSED`.
-- [ ] **Task 4 (0.2): Implement `useDeltaFeed` Hook with Pusher Deduplication & Cleanup**
+- [x] **Task 4 (0.2): Implement `useDeltaFeed` Hook with Pusher Deduplication & Cleanup**
   Tạo `src/data/mockPosts.ts` và `src/hooks/useDeltaFeed.ts`: merge delta event theo `_id` (không refetch full `/posts`), cleanup `channel.unbind_all()` và `pusher.disconnect()`. Thêm nút simulate incoming Pusher event để test offline.
 - [ ] **Task 5 (0.2): Implement `FeedList` & `PostCard` with Stable Keys & Semantic HTML**
   Render danh sách bằng `key={post._id}`, không có `console.log` trong JSX, không có `postDat` typo, không có `<center>`, thay clickable `<div className="post__option">` bằng semantic `<button type="button">`, dùng `src={post.imageUrl || undefined}`.
