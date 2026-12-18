@@ -1,0 +1,21 @@
+{
+  "name": "agent-qa",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc",
+    "start": "tsx src/cli.ts",
+    "start:mock": "tsx src/cli.ts --mock"
+  },
+  "dependencies": {
+    "@google/genai": "^1.0.0",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "~5.6.0"
+  }
+}
